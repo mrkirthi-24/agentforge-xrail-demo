@@ -1,9 +1,28 @@
 services:
+  # Production — deploys on push to main.
   - type: web
     name: xcp-demo
     runtime: node
     plan: free
     region: frankfurt
+    branch: main
+    buildCommand: npm run install:all && npm --prefix client run build
+    startCommand: npm start
+    healthCheckPath: /api/meta
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+
+  # Staging — deploys on push to develop.
+  - type: web
+    name: xcp-demo-staging
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: develop
     buildCommand: npm run install:all && npm --prefix client run build
     startCommand: npm start
     healthCheckPath: /api/meta
