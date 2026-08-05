@@ -30,8 +30,15 @@ export default function NetworkMap({ yards, relations, yardStatus, onSelectRelat
         <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
           <path d="M0,0 L0,6 L7,3 z" fill="currentColor" />
         </marker>
+        <clipPath id="map-frame">
+          <rect x="0" y="0" width={WIDTH} height={HEIGHT} rx="8" />
+        </clipPath>
       </defs>
-      <rect x="0" y="0" width={WIDTH} height={HEIGHT} fill="#eef4f6" rx="8" />
+      <g clipPath="url(#map-frame)">
+        <rect x="0" y="0" width={WIDTH} height={HEIGHT} fill="#eef4f6" />
+        {/* Static basemap, drawn in the same projection as project() above. */}
+        <image href="/europe-map.svg" x="0" y="0" width={WIDTH} height={HEIGHT} />
+      </g>
 
       {relations.map((rel) => {
         const a = points[rel.from];
