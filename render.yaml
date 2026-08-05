@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: xcp-demo
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm run install:all && npm --prefix client run build
+    startCommand: npm start
+    healthCheckPath: /api/meta
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
