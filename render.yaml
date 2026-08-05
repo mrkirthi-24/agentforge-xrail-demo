@@ -6,7 +6,9 @@ services:
     plan: free
     region: frankfurt
     branch: main
-    buildCommand: npm run install:all && npm --prefix client run build
+    # NODE_ENV=production makes npm skip devDependencies, and vite lives there,
+    # so the client install has to opt back in explicitly.
+    buildCommand: npm --prefix server install && npm --prefix client install --include=dev && npm --prefix client run build
     startCommand: npm start
     healthCheckPath: /api/meta
     autoDeployTrigger: commit
@@ -23,7 +25,7 @@ services:
     plan: free
     region: frankfurt
     branch: develop
-    buildCommand: npm run install:all && npm --prefix client run build
+    buildCommand: npm --prefix server install && npm --prefix client install --include=dev && npm --prefix client run build
     startCommand: npm start
     healthCheckPath: /api/meta
     autoDeployTrigger: commit
