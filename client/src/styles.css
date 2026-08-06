@@ -404,7 +404,8 @@ body {
 }
 .box legend {
   font-size: 11px;
-  color: #6b7386;
+  color: var(--text);
+  font-weight: 600;
   padding: 0 4px;
 }
 .box .row {
