@@ -407,6 +407,11 @@ body {
   color: #6b7386;
   padding: 0 4px;
 }
+.box legend.legend-strong {
+  font-weight: 700;
+  color: #000;
+  text-transform: uppercase;
+}
 .box .row {
   display: flex;
   gap: 16px;
