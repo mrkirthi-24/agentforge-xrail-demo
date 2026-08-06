@@ -94,7 +94,7 @@ export default function Dashboard() {
           onClose={() => setSelected(null)}
         >
           <fieldset className="box">
-            <legend>Wagon flow</legend>
+            <legend className="flow-legend">Wagon flow</legend>
             <div className="kv">
               <span>Inflow</span>
               <span>
